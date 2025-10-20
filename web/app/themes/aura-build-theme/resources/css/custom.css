@@ -1,0 +1,145 @@
+/**
+ * Custom Namespaced Design System
+ * All custom styles are scoped under .aura-theme namespace
+ * to prevent conflicts with Tailwind utilities
+ */
+
+/**
+ * CSS Variables - Global scope for maximum flexibility
+ */
+:root {
+  /* Custom theme colors */
+  --aura-primary: #3b82f6;
+  --aura-secondary: #8b5cf6;
+  --aura-accent: #f59e0b;
+  --aura-dark: #1f2937;
+  --aura-light: #f9fafb;
+  
+  /* Custom shadows */
+  --aura-shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --aura-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+  --aura-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+  
+  /* Custom transitions */
+  --aura-transition: all 0.3s ease-in-out;
+}
+
+/**
+ * Namespaced Custom Components
+ * Only apply when .aura-theme class is present on parent
+ */
+
+/* Custom Card Variant */
+.aura-theme .custom-card {
+  background: var(--aura-light);
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  box-shadow: var(--aura-shadow-md);
+  transition: var(--aura-transition);
+}
+
+.aura-theme .custom-card:hover {
+  box-shadow: var(--aura-shadow-lg);
+  transform: translateY(-2px);
+}
+
+/* Custom Button Variants */
+.aura-theme .custom-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  border-radius: 0.5rem;
+  transition: var(--aura-transition);
+  cursor: pointer;
+}
+
+.aura-theme .custom-btn-primary {
+  background: var(--aura-primary);
+  color: white;
+}
+
+.aura-theme .custom-btn-primary:hover {
+  background: #2563eb;
+  transform: scale(1.05);
+}
+
+.aura-theme .custom-btn-secondary {
+  background: var(--aura-secondary);
+  color: white;
+}
+
+.aura-theme .custom-btn-secondary:hover {
+  background: #7c3aed;
+  transform: scale(1.05);
+}
+
+/* Custom Text Utilities */
+.aura-theme .text-gradient {
+  background: linear-gradient(135deg, var(--aura-primary), var(--aura-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.aura-theme .text-custom-primary {
+  color: var(--aura-primary);
+}
+
+.aura-theme .text-custom-secondary {
+  color: var(--aura-secondary);
+}
+
+/* Custom Background Utilities */
+.aura-theme .bg-custom-primary {
+  background-color: var(--aura-primary);
+}
+
+.aura-theme .bg-custom-secondary {
+  background-color: var(--aura-secondary);
+}
+
+.aura-theme .bg-gradient-custom {
+  background: linear-gradient(135deg, var(--aura-primary), var(--aura-secondary));
+}
+
+/**
+ * Pseudo-class namespacing examples
+ * Note: Escape special characters in class names with backslash
+ */
+.aura-theme .hover\:custom-shadow:hover {
+  box-shadow: var(--aura-shadow-lg);
+}
+
+.aura-theme .active\:custom-scale:active,
+.aura-theme .custom-scale.active {
+  transform: scale(0.95);
+}
+
+/**
+ * Global element styles (optional - applied document-wide)
+ */
+::selection {
+  background-color: var(--aura-primary);
+  color: white;
+}
+
+/* Custom scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--aura-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--aura-primary);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2563eb;
+}

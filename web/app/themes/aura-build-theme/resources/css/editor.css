@@ -1,0 +1,35 @@
+/**
+ * WordPress Block Editor Styles
+ * Tailwind CSS v4
+ */
+
+@import "tailwindcss";
+@import "../../tailwind.config.css";
+
+/**
+ * Editor-specific styles
+ */
+@layer base {
+  .editor-styles-wrapper {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+  
+  .editor-styles-wrapper body {
+    @apply antialiased text-gray-900;
+  }
+}
+
+/**
+ * WordPress Block Alignment
+ */
+@layer components {
+  .alignwide {
+    max-width: 1280px;
+  }
+  
+  .alignfull {
+    max-width: none;
+    width: 100%;
+  }
+}
+

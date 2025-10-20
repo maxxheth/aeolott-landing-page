@@ -1,0 +1,48 @@
+/**
+ * Main Application Stylesheet
+ * Tailwind CSS v4 with custom configuration
+ */
+
+/* Import Tailwind base styles */
+@import "tailwindcss";
+
+/* Import custom namespaced styles - AFTER Tailwind */
+@import "./custom.css";
+
+/* Import Tailwind configuration */
+@import "../../tailwind.config.css";
+
+/* Source directories for Tailwind to scan */
+@source "../views/";
+@source "../../app/";
+
+/**
+ * Global Styles
+ */
+@layer base {
+  :root {
+    font-family: ui-sans-serif, system-ui, sans-serif;
+  }
+
+  body {
+    @apply antialiased text-gray-900 bg-white;
+  }
+}
+
+/**
+ * Component styles using Tailwind @apply
+ * These are available globally without namespacing
+ */
+@layer components {
+  .btn {
+    @apply px-4 py-2 font-medium rounded-lg transition-colors duration-300;
+  }
+  
+  .btn-primary {
+    @apply bg-blue-500 text-white hover:bg-blue-600;
+  }
+  
+  .btn-secondary {
+    @apply bg-gray-500 text-white hover:bg-gray-600;
+  }
+}

@@ -1,0 +1,92 @@
+/**
+ * Tailwind CSS v4 Configuration
+ * @see https://tailwindcss.com/docs/configuration
+ */
+
+@import "tailwindcss";
+
+/**
+ * Theme customization using CSS variables
+ * Tailwind v4 uses CSS-first configuration
+ */
+@theme {
+  /* Custom Colors */
+  --color-primary: #3b82f6;
+  --color-secondary: #8b5cf6;
+  --color-accent: #f59e0b;
+  
+  /* Custom Fonts */
+  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-serif: ui-serif, Georgia, serif;
+  --font-mono: ui-monospace, monospace;
+  
+  /* Custom Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 0.75rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  
+  /* Custom Breakpoints (if needed beyond defaults) */
+  --breakpoint-xs: 320px;
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 768px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1280px;
+  --breakpoint-2xl: 1536px;
+  
+  /* Custom Animations */
+  --animate-fade-in: fade-in 0.3s ease-in;
+  --animate-slide-up: slide-up 0.3s ease-out;
+}
+
+/**
+ * Custom utility classes
+ */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .bg-gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  }
+}
+
+/**
+ * Custom components
+ */
+@layer components {
+  .btn {
+    @apply px-4 py-2 rounded-lg font-medium transition-colors;
+  }
+  
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-primary/90;
+  }
+  
+  .btn-secondary {
+    @apply bg-secondary text-white hover:bg-secondary/90;
+  }
+  
+  .card {
+    @apply bg-white rounded-lg shadow-md p-6;
+  }
+}
+
+/**
+ * WordPress-specific utilities
+ */
+@layer utilities {
+  .wp-block {
+    @apply max-w-prose mx-auto;
+  }
+  
+  .alignwide {
+    @apply max-w-screen-xl mx-auto;
+  }
+  
+  .alignfull {
+    @apply w-full max-w-none;
+  }
+}
